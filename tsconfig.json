@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "systems/adapters.ts",
+    "systems/foundry-hooks.ts",
+    "systems/*/tools/**/*.ts",
+    "tools/**/*.ts",
+    "vitest.config.ts",
+    "packages/core/src/markdown/plugins.d.ts"
+  ]
+}

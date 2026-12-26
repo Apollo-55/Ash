@@ -3,6 +3,8 @@ dist/
 test-vault/
 *.zip
 .foundry/
+.system
+.tmp
 backup/
 
 # Regelwerke (urheberrechtlich geschützt) – niemals ins Git

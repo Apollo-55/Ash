@@ -601,6 +601,26 @@ describe('Rüstung mit eigenen Werten', () => {
     expect(a.fallback).toEqual({ type: 'armor', system: { equipped: true, armorClass: 0, encumbrance: 0 } })
   })
 
+  it('Zonenrüstung Arm Aliase', () => {
+    // 1. Parsen: Schildarm = leftArm, Schwertarm = rightArm
+    const r = parse('name: X\nrüstung: [{ name: Armschienen, RS: { Schildarm: 3, schwertarm: 4 } }]')
+    expect(r.issues).toEqual([])
+    expect(r.data!.ruestung[0].zones).toMatchObject({ leftArm: 3, rightArm: 4 })
+
+    // 2. Duplikat-Fehler: LA + Schildarm bzw. Arme + Schwertarm
+    expect(levels('name: X\nrüstung: [{ name: A, RS: { LA: 2, Schildarm: 3 } }]'))
+        .toEqual(['Rüstung „A“: Zone LA ist doppelt angegeben („Schildarm“).'])
+    expect(levels('name: X\nrüstung: [{ name: A, RS: { Arme: 2, Schwertarm: 3 } }]'))
+        .toEqual(['Rüstung „A“: Zone RA ist doppelt angegeben („Schwertarm“).'])
+
+    // 3. Foundry-Export
+    const a = armorOf('name: X\nrüstung: [{ name: Armschienen, RS: { Schildarm: 3, Schwertarm: 4 } }]', 'Armschienen')
+    expect(a.system).toMatchObject({
+      'zonedArmorClass.leftArm': 3,
+      'zonedArmorClass.rightArm': 4,
+    })
+  })
+
   it('überschreibt Kompendiumswerte nur, wenn angegeben', () => {
     const only = armorOf('name: X\nrüstung: [{ name: Lederharnisch, BE: 1 }]', 'Lederharnisch')
     expect(only.source).toMatchObject({ sid: 'armor-ave-Lederharnisch' })

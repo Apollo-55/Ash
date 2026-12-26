@@ -260,7 +260,7 @@ rüstung:
 |---|---|
 | Kopf, Brust, Bauch | `Kopf`, `Brust`, `Bauch` |
 | Rücken | `Rücken`, `Ruecken` |
-| linker / rechter Arm | `LA`, `linker Arm`, `Arm links` / `RA`, `rechter Arm`, `Arm rechts` |
+| linker / rechter Arm | `LA`, `linker Arm`, `Arm links`, `schildarm` / `RA`, `rechter Arm`, `Arm rechts`, `schwertarm` |
 | linkes / rechtes Bein | `LB`, `linkes Bein`, `Bein links` / `RB`, `rechtes Bein`, `Bein rechts` |
 | beide Arme / Beine | `Arme` / `Beine` |
 
@@ -320,7 +320,7 @@ Die Mischform `- Säbel: { AT: 14 }` geht nicht (Fehler „unbekannter Schlüsse
   talente: { Säbel: 15 }
   ```
 
-- *Feste Werte:* `AT`/`PA`/`FK` an der Waffe stehen genau so auf dem Bogen. Die erste Waffe eines Kampftalents legt die Verteilung des Talents fest; weitere Waffen mit demselben Talent bekommen die Differenz als Waffenmodifikator (ein widersprechender `WM` wird überschrieben, mit Warnung).
+- *Feste Werte:* `AT`/`PA`/`FK` an der Waffe stehen genau so auf dem Bogen. Die erste Waffe eines Kampftalents legt die Verteilung des Talents fest; weitere Waffen mit demselben Talent bekommen die Differenz als Waffenmodifikator (ein widersprechender `WM` wird überschrieben, mit Warnung). Mögliche eBE aus Rüstung wird bei der berechnung nicht beachtet und kann zu abweichenden Werten führen.
 
 ### `schilde`
 

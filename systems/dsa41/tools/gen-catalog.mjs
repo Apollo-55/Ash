@@ -8,7 +8,7 @@ import { parse } from 'yaml'
 const repo = resolve(process.argv[2] ?? 'ref/dsa-41')
 const system = JSON.parse(readFileSync(join(repo, 'src/system.json'), 'utf8'))
 const TYPES = new Set(['talent', 'combatTalent', 'language', 'scripture', 'spell', 'liturgy', 'advantage', 'disadvantage',
-  'specialAbility', 'meleeWeapon', 'rangedWeapon', 'shield', 'armor', 'species', 'culture'])
+  'specialAbility', 'meleeWeapon', 'rangedWeapon', 'shield', 'armor', 'species', 'culture', 'creatureTrait'])
 
 const walk = (dir, out = []) => {
   for (const e of readdirSync(dir)) {

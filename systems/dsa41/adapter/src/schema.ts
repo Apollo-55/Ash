@@ -186,12 +186,12 @@ const ARMOR_KEYS: Record<string, 'name' | 'RS' | 'BE'> = { name: 'name', rs: 'RS
 const ZONE_KEYS: Record<string, ArmorZone[]> = {
   kopf: ['head'], brust: ['chest'], 'rücken': ['back'], ruecken: ['back'], bauch: ['torso'],
   la: ['leftArm'], linkerarm: ['leftArm'], armlinks: ['leftArm'],
-  ra: ['rightArm'], rechterarm: ['rightArm'], armrechts: ['rightArm'],
-  lb: ['leftLeg'], linkesbein: ['leftLeg'], beinlinks: ['leftLeg'],
+  ra: ['rightArm'], rechterarm: ['rightArm'], armrechts: ['rightArm'], schwertarm: ['rightArm'],
+  lb: ['leftLeg'], linkesbein: ['leftLeg'], beinlinks: ['leftLeg'], schildarm: ['leftArm'],
   rb: ['rightLeg'], rechtesbein: ['rightLeg'], beinrechts: ['rightLeg'],
   arme: ['leftArm', 'rightArm'], beine: ['leftLeg', 'rightLeg'],
 }
-const ZONE_NAMES = 'Kopf, Brust, Rücken, Bauch, LA/linker Arm, RA/rechter Arm, LB/linkes Bein, RB/rechtes Bein, Arme, Beine'
+const ZONE_NAMES = 'Kopf, Brust, Rücken, Bauch, LA/linker Arm/schwertarm, RA/rechter Arm/schildarm, LB/linkes Bein, RB/rechtes Bein, Arme, Beine'
 
 function parseZones(v: Record<string, unknown>, name: string, error: (m: string) => void): Record<ArmorZone, number> | undefined {
   const zones = Object.fromEntries(ARMOR_ZONES.map((z) => [z, 0])) as Record<ArmorZone, number>

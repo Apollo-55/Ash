@@ -54,6 +54,19 @@ async function joinAsGM(page) {
     }
     game.tours?.activeTour?.exit?.()
   })
+  // dsa-41 v13.2+: one-time Ulisses license modal per user (runs asynchronously after migrateSystem in the ready hook)
+  const needsLicenseAck = await page.evaluate(async () => {
+    if (!game.settings.settings.has('dsa-41.license-acknowledged')) return false
+    if (game.settings.get('dsa-41', 'license-acknowledged')) return false
+    await game.settings.set('dsa-41', 'license-acknowledged', true)
+    return true
+  })
+  if (needsLicenseAck) {
+    // if checkLicense() already read false before set(), wait briefly for its modal and confirm it
+    const licenseTitle = await page.evaluate(() => game.i18n.localize('DSA.license.title'))
+    const ok = page.locator('dialog.application', { hasText: licenseTitle }).locator('button[data-action="ok"]')
+    await ok.waitFor({ state: 'visible', timeout: 3000 }).then(() => ok.click()).catch(() => {})
+  }
 }
 
 async function withPage(fn) {
